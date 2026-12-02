@@ -340,13 +340,13 @@
       },
       whoami: {
         run() {
-          row('Md. Sadbin Hossain — CSE undergraduate and student researcher at AIUB, Dhaka.');
-          row('Efficient, explainable deep learning for medical imaging; privacy-aware healthcare systems.', 'muted');
+          row('Md. Sadbin Hossain — CSE student at AIUB, software and systems builder, applied AI researcher.');
+          row('Offline-first apps, Linux tooling and self-hosted systems; efficient, explainable ML for healthcare.', 'muted');
         },
       },
       ls: {
         run() {
-          const items = ['about/', 'research/', 'projects/', 'stack/', 'contact/'];
+          const items = ['about/', 'projects/', 'research/', 'stack/', 'contact/'];
           const parts = [];
           items.forEach((d) => parts.push(dir(d), '  '));
           parts.push('CV.pdf');
@@ -365,7 +365,6 @@
       research: {
         run() {
           [
-            ['[review]  ', 'Chest X-ray classification under cross-dataset shift — ICCIT 2026'],
             ['[internal]', 'Explainable diabetic foot ulcer classification via knowledge distillation'],
             ['[internal]', 'Post-quantum hybrid EHR sharing: ML-KEM + ECC + blockchain'],
             ['[draft]   ', 'Federated learning for healthcare/AI (working title)'],
@@ -377,11 +376,11 @@
         run() {
           [
             ['ResQRoute   ', 'offline flood-evacuation routing for Android'],
+            ['s4dutil     ', 'single-menu terminal hub for the S4D toolset'],
             ['s4darc      ', 'interactive Arch Linux installer'],
             ['s4dbox      ', 'seedbox manager with a Bash TUI'],
             ['s4d_hyprland', 'minimal Hyprland setup for Arch'],
-            ['s4dutil     ', 'one menu for the whole toolkit'],
-            ['+ coursework', 'pharmacy & travel systems, JerseyTrack, OpenGL animation'],
+            ['+ software  ', 'pharmacy & travel systems, JerseyTrack, OpenGL animation'],
           ].forEach(([n, d]) => row([k(n), '  ', d]));
           row(['Details: ', k('cd projects')], 'muted');
         },
@@ -398,11 +397,11 @@
         run() {
           const a = document.createElement('a');
           a.href = LINKS.cv;
-          a.download = 'Md-Sadbin-Hossain-CV.pdf';
+          a.download = 'CV.pdf';
           document.body.append(a);
           a.click();
           a.remove();
-          row('Downloading Md-Sadbin-Hossain-CV.pdf …', 'ok');
+          row('Downloading CV.pdf …', 'ok');
         },
       },
       open: { run([target]) { openTarget(target); } },

@@ -351,12 +351,6 @@ kbd {
   white-space: nowrap;
 }
 a.mod:hover { background: var(--chip); color: var(--fg); }
-.mod__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
-}
 .mod--theme {
   justify-content: center;
   width: 34px; padding: 0;
@@ -371,7 +365,7 @@ a.mod:hover { background: var(--chip); color: var(--fg); }
 :root[data-theme="latte"] .icon--moon { display: block; }
 
 @media (max-width: 1100px) { .bar__title { display: none; } }
-@media (max-width: 760px) { .mod--status, .mod--clock { display: none; } }
+@media (max-width: 760px) { .mod--clock { display: none; } }
 @media (max-width: 420px) {
   .bar { left: 6px; right: 6px; }
   .ws a { padding: 0 9px; min-width: 30px; }
@@ -428,6 +422,17 @@ a.mod:hover { background: var(--chip); color: var(--fg); }
 .window__app::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .window__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .window__meta { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; flex: none; white-space: nowrap; }
+.window__meta:not(.stars) {
+  padding: 0.24rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--fg-muted);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
 .window__body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2.2vw, 26px); }
 
 .stars .icon { width: 12px; height: 12px; color: var(--yellow); }
@@ -521,26 +526,16 @@ a.mod:hover { background: var(--chip); color: var(--fg); }
   align-items: center;
 }
 
-.pill {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  padding: 0.42rem 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--win);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+.hero__role {
+  display: block;
+  max-width: 46ch;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent);
   color: var(--fg-2);
-  font: 500 0.78rem/1.25 var(--font-mono);
+  font: 500 clamp(0.74rem, 0.7rem + 0.22vw, 0.86rem)/1.7 var(--font-mono);
+  letter-spacing: 0.015em;
 }
-.pill__dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-.pill__dot::after {
-  content: "";
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: ping 2.2s var(--ease) infinite;
-}
-@keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
+.hero__role span { display: block; }
 
 .hero__name {
   margin-top: 1.2rem;
@@ -1165,6 +1160,18 @@ html:not(.js) .scene__toggle { display: none; }
   .flow li + li::before { content: "↓"; left: 14px; top: -21px; transform: none; }
 }
 
+@media (max-width: 560px) {
+  /* Let a titlebar drop its category label onto its own line instead of truncating the project name. */
+  .window__bar { flex-wrap: wrap; row-gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+  .window__title { white-space: normal; overflow: visible; }
+  .window__meta { margin-left: auto; }
+  .kpi { padding: 14px 14px 16px; }
+  .kpi__value { font-size: 2rem; }
+  .kpi__label { margin-top: 0.4rem; font-size: 0.78rem; line-height: 1.3; }
+  /* Comfortable touch targets for the workspace numbers. */
+  .ws a { height: 38px; min-width: 38px; padding: 0 9px; }
+}
+
 /* --------------------------------------------------------------------------
    10. Stack
    -------------------------------------------------------------------------- */
@@ -1196,20 +1203,20 @@ html:not(.js) .scene__toggle { display: none; }
 .conf__vals li::before { content: "\""; content: "\"" / ""; opacity: 0.6; }
 .conf__vals li::after { content: "\""; content: "\"" / ""; opacity: 0.6; }
 
-.timeline { position: relative; margin-top: 0.9rem; list-style: none; }
-.timeline::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 4px; width: 2px; border-radius: 2px; background: var(--line-strong); }
-.timeline li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.6rem; padding: 0.55rem 0 0.55rem 1.4rem; }
+.timeline { position: relative; margin-top: 1.1rem; list-style: none; }
+.timeline::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 5px; width: 2px; border-radius: 2px; background: var(--line-strong); }
+.timeline li { position: relative; display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); gap: 0.8rem; padding: 0.8rem 0 0.8rem 1.6rem; }
 .timeline li::before {
   content: "";
-  position: absolute; top: 1.05rem; left: 0;
-  width: 10px; height: 10px;
+  position: absolute; top: 1.35rem; left: 0;
+  width: 12px; height: 12px;
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--bg);
 }
 .timeline li:first-child::before { background: var(--accent); }
-.timeline time { color: var(--accent-ink); font: 650 0.8rem/1.8 var(--font-mono); }
-.timeline p { color: var(--fg-2); font-size: 0.93rem; }
+.timeline time { color: var(--accent-ink); font: 650 0.88rem/1.6 var(--font-mono); }
+.timeline p { color: var(--fg-2); font-size: 1rem; line-height: 1.55; }
 .timeline strong { color: var(--fg); }
 
 @media (max-width: 900px) { .stack { grid-template-columns: minmax(0, 1fr); } }
@@ -1380,7 +1387,7 @@ html.reveal .reveal.in {
 /* Blur is costly on phones: use near-opaque tiles instead. */
 @media (max-width: 760px), (prefers-reduced-transparency: reduce) {
   :root, :root[data-theme="latte"] { --win-a: 0.93; }
-  .window, .island, .kpi, .btn, .pill, .socials a, .toast {
+  .window, .island, .kpi, .btn, .socials a, .toast {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

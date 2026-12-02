@@ -1,6 +1,6 @@
 # sadbin47.github.io
 
-Personal portfolio of **Md. Sadbin Hossain**, a CSE undergraduate and student researcher at AIUB, working on efficient, explainable deep learning for medical imaging and privacy-aware healthcare systems.
+Personal portfolio of **Md. Sadbin Hossain**, a Computer Science & Engineering student at AIUB who builds software, Linux tooling and self-hosted systems, and researches efficient, explainable AI for healthcare.
 
 **Live:** https://sadbin47.github.io
 
@@ -10,7 +10,7 @@ The site is plain HTML, CSS and JavaScript. It has no framework, no build step a
 
 - **Waybar navigation.** Six workspaces (press `1`–`6`), a live Dhaka clock and a theme switch (press `T`).
 - **A working terminal** in the hero. Try `help`, `projects`, `cd research` or `sudo hire-me`.
-- **Research tracker.** Each manuscript shows where it is in the review pipeline.
+- **A research tracker** for the three manuscripts currently in progress, each shown at its real stage.
 - **ResQRoute demo.** A small flood-aware A* router you can play with: tap roads to flood or block them.
 - **Light and dark themes.** The site follows the system setting until the visitor picks one, then remembers the choice.
 - **Accessible.** Semantic HTML, full keyboard use, `prefers-reduced-motion` support, and no content that needs JavaScript to appear.
@@ -54,9 +54,9 @@ All content is in `index.html`, one commented block per section.
 | What | Where |
 | --- | --- |
 | Name, tagline, fastfetch lines | `1 · Home` |
-| Bio, education, `now.log`, interests | `2 · About` |
-| Papers, status and pipeline | `3 · Research` |
-| ResQRoute, the s4d toolkit, research code, coursework | `4 · Projects` |
+| Bio, education, engineering and research focus | `2 · About` |
+| ResQRoute, the s4d toolkit, software projects, research code | `3 · Projects` |
+| Papers, status and pipeline | `4 · Research` |
 | Skills, milestones, workshops and hackathons | `5 · Stack` |
 | Email and links | `6 · Contact` |
 | CV | Replace `CV.pdf` and keep the file name |
@@ -66,7 +66,7 @@ All content is in `index.html`, one commented block per section.
 1. Update its status text and `data-status` (`review`, `internal` or `draft`).
 2. Move `aria-current="step"` to the new step, and give every earlier step `class="is-done"`.
 3. Update the hidden “Progress: stage N of 4” line above the pipeline.
-4. Update the numbers in the stats row, the `now.log` window and the “Status as of” date.
+4. Update the numbers in the stats row, the fastfetch lines and the “Status as of” date.
 5. Update the terminal’s `research` command in `assets/js/main.js`.
 
 **Colours, fonts and spacing** are tokens at the top of `assets/css/style.css`.
